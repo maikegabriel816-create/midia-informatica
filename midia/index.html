@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mídia Informática - OS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- ======== TELA DE LOGIN ======== -->
+    <div id="login-screen" class="screen active">
+        <div class="login-card">
+            <div class="logo-container">
+                <i class="fa-solid fa-computer"></i>
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <h2>MÍDIA</h2>
+                <span>INFORMÁTICA</span>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="username" placeholder="Usuário" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="password" placeholder="Senha" required>
+                </div>
+                <div class="remember-me">
+                    <input type="checkbox" id="remember">
+                    <label for="remember">Manter conectado</label>
+                </div>
+                <button type="submit" class="btn-primary">Entrar <i class="fa-solid fa-arrow-right"></i></button>
+            </form>
+            <p id="login-error" class="error-text" style="display:none;">Usuário ou senha incorretos.</p>
+        </div>
+        <div class="login-bg-lines"></div>
+    </div>
+
+    <!-- ======== SISTEMA DASHBOARD ======== -->
+    <div id="dashboard-screen" class="screen">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>MÍDIA</h3>
+                <p>Sistema OS</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="module-celulares">
+                    <i class="fa-solid fa-mobile-screen"></i> Celulares & Tablets
+                </a>
+                <a href="#" class="nav-item" data-target="module-computadores">
+                    <i class="fa-solid fa-laptop-code"></i> Computadores
+                </a>
+                <a href="#" class="nav-item" data-target="module-vendas">
+                    <i class="fa-solid fa-cart-shopping"></i> Vendas
+                </a>
+                <a href="#" class="nav-item" data-target="module-precos">
+                    <i class="fa-solid fa-tags"></i> Preços Médios
+                </a>
+                <a href="#" class="nav-item" data-target="module-lixeira">
+                    <i class="fa-solid fa-trash-can"></i> Lixeira
+                </a>
+            </nav>
+            
+            <!-- Linha divisória antes do footer e engrenagem -->
+            <hr style="border-top:1px solid var(--border-color); border-bottom:none; margin: 0 15px;">
+
+            <div class="sidebar-nav" style="flex: none; padding-bottom: 0;">
+                <a href="#" class="nav-item" data-target="module-configuracoes">
+                    <i class="fa-solid fa-gear"></i> Configurações
+                </a>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="bar-title">Celulares & Tablets</div>
+                <div class="bar-actions">
+                    <button id="btn-new-os" class="btn-secondary"><i class="fa-solid fa-plus"></i> Nova Ordem</button>
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="global-search" placeholder="Buscar Cliente ou OS...">
+                    </div>
+                </div>
+            </header>
+
+            <div class="module-container">
+                <!-- Celulares Module -->
+                <section id="module-celulares" class="module active">
+                    <div class="table-card">
+                        <table id="celulares-table" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>OS Nº</th>
+                                    <th>Cliente</th>
+                                    <th>Aparelho</th>
+                                    <th>Data Entrada</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- JS injected rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Computadores Module -->
+                <section id="module-computadores" class="module">
+                    <div class="table-card">
+                        <table id="computadores-table" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>OS Nº</th>
+                                    <th>Cliente</th>
+                                    <th>Aparelho</th>
+                                    <th>Data Entrada</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- JS injected rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Vendas Module -->
+                <section id="module-vendas" class="module">
+                    <div class="action-row">
+                        <button id="btn-new-venda" class="btn-primary"><i class="fa-solid fa-plus"></i> Registrar Venda</button>
+                    </div>
+                    <div class="table-card">
+                        <table id="vendas-table" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Produto</th>
+                                    <th>Valor (R$)</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- JS injected rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Preços Médios Module -->
+                <section id="module-precos" class="module">
+                    <div class="action-row">
+                        <button id="btn-new-preco" class="btn-primary"><i class="fa-solid fa-plus"></i> Novo Serviço</button>
+                    </div>
+                    <div class="table-card">
+                        <table id="precos-table" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Serviço / Peça</th>
+                                    <th>Preço Médio (R$)</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- JS injected rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Lixeira Module -->
+                <section id="module-lixeira" class="module">
+                     <div class="table-card">
+                        <table id="lixeira-table" class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Tipo</th>
+                                    <th>Origem</th>
+                                    <th>Detalhe</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- JS injected rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Configurações Module -->
+                <section id="module-configuracoes" class="module">
+                    <div class="table-card" style="padding: 30px; max-width: 600px;">
+                        <h2 style="margin-bottom: 20px; color: var(--primary-color);">Configurações do Sistema</h2>
+                        <form id="config-form" class="form-grid">
+                            <div class="form-group full">
+                                <label>Nome da Empresa</label>
+                                <input type="text" id="config-nome-empresa" value="MÍDIA INFORMÁTICA" required>
+                            </div>
+                            <div class="form-group full">
+                                <label>Subtítulo / Especialidades (Ex: Manutenção de Computadores...)</label>
+                                <input type="text" id="config-subtitulo" value="Manutenção de Computadores e Notebooks | Celular e Tablet" required>
+                            </div>
+                            <div class="form-group full">
+                                <label>Termos e Condições da Ordem de Serviço (Texto em vermelho)</label>
+                                <textarea id="config-termos" rows="4" required>Atenção: A não retirada do aparelho no prazo de 30 dias serão acrescidos 10% do valor, após 60 dias implicará na venda do mesmo, para pagamento de gastos, (Artigo 6, item 3, do código de defesa do consumidor).</textarea>
+                            </div>
+                            <div class="form-group full" style="margin-top: 15px;">
+                                <button type="submit" class="btn-primary">Salvar Configurações</button>
+                            </div>
+                        </form>
+                        <p id="config-success" style="display:none; color: var(--success-color); margin-top: 15px; font-weight: 500;"><i class="fa-solid fa-check"></i> Configurações salvas!</p>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ======== MODAL DE ORDEM DE SERVIÇO ======== -->
+    <div id="os-modal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2 id="modal-os-title">Nova Ordem de Serviço</h2>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="os-form">
+                    <input type="hidden" id="os-id">
+                    <input type="hidden" id="os-type" value="celular">
+                    
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nº OS</label>
+                            <input type="number" id="os-numero" required readonly placeholder="Auto">
+                        </div>
+                        <div class="form-group">
+                            <label>Data Entrada</label>
+                            <input type="date" id="os-data-entrada" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Previsão de Saída</label>
+                            <input type="date" id="os-prev-saida">
+                        </div>
+                        
+                        <div class="divider">Dados do Cliente</div>
+                        <div class="form-group wide">
+                            <label>Nome do Cliente</label>
+                            <input type="text" id="os-cliente" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefone / WhatsApp</label>
+                            <input type="text" id="os-tel1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>CPF / CNPJ (Opcional)</label>
+                            <input type="text" id="os-cpf">
+                        </div>
+
+                        <div class="divider">Dados do Aparelho</div>
+                        <div class="form-group wide">
+                            <label>Aparelho (Marca e Modelo)</label>
+                            <input type="text" id="os-modelo" required placeholder="Ex: iPhone 13 Pro">
+                        </div>
+                        <div class="form-group half">
+                            <label>Senha de Desbloqueio</label>
+                            <input type="text" id="os-senha">
+                        </div>
+                        
+                        <div class="form-group full">
+                            <label>Defeito Relatado / Reclamação</label>
+                            <textarea id="os-defeito" rows="2" required></textarea>
+                        </div>
+                        
+                        <div class="form-group full">
+                            <label>Detalhes Adicionais e Acessórios</label>
+                            <input type="text" id="os-detalhes" placeholder="Ex: Capinha preta, chip vivo">
+                        </div>
+                        
+                        <div class="divider">Laudo e Informações Internas (Apenas 2ª Via)</div>
+                        <div class="form-group half">
+                            <label>Orçamento / Preço Resolvido (R$)</label>
+                            <input type="text" id="os-valor">
+                        </div>
+                        <div class="form-group half">
+                            <label>Status Atual</label>
+                            <select id="os-status-interno">
+                                <option value="Aberto">Aberto (Análise)</option>
+                                <option value="Aprovado">Aprovado / Executando</option>
+                                <option value="Pronto">Pronto para Retirada</option>
+                                <option value="Entregue">Finalizado / Entregue</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Laudo Técnico Interno</label>
+                            <textarea id="os-laudo" rows="2"></textarea>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Foto do Aparelho (Sai na impressão)</label>
+                            <input type="file" id="os-foto" accept="image/*">
+                            <img id="os-foto-preview" style="max-width: 150px; display: none; margin-top: 10px; border-radius: 6px;">
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel close-modal">Cancelar</button>
+                <button type="submit" form="os-form" class="btn-primary">Salvar OS</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ======== MODAL DE VENDAS ======== -->
+    <div id="venda-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nova Venda</h2>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="venda-form">
+                    <input type="hidden" id="venda-id">
+                    <div class="form-group full">
+                        <label>Produto</label>
+                        <input type="text" id="venda-produto" required>
+                    </div>
+                    <div class="form-group full">
+                        <label>Valor (R$)</label>
+                        <input type="number" id="venda-valor" step="0.01" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel close-modal">Cancelar</button>
+                <button type="submit" form="venda-form" class="btn-primary">Salvar Venda</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======== MODAL PREÇOS ======== -->
+     <div id="preco-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Novo Serviço / Preço</h2>
+                <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <form id="preco-form">
+                    <input type="hidden" id="preco-id">
+                    <div class="form-group full">
+                        <label>Serviço / Peça (Ex: Bateria Xiaomi)</label>
+                        <input type="text" id="preco-servico" required>
+                    </div>
+                    <div class="form-group full">
+                        <label>Preço Médio (R$)</label>
+                        <input type="number" id="preco-valor" step="0.01" required>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-cancel close-modal">Cancelar</button>
+                <button type="submit" form="preco-form" class="btn-primary">Salvar Serviço</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ======== TEMPLATE DE IMPRESSÃO DA ORDEM DE SERVIÇO ======== -->
+    <!-- ESTE BLOCO SÓ FICA VISÍVEL AO IMPRIMIR E IMITA A IMAGEM DE FORMA SIMPLIFICADA -->
+    <div id="print-area">
+        <!-- 1ª VIA CLIENTE -->
+        <div class="via">
+            <div class="print-header">
+                <div class="print-logo">
+                    <div class="logo-flex">
+                         <div style="font-size: 30px; margin-right: 10px; color:#f05e23;"><i class="fa-solid fa-computer"></i> <i class="fa-solid fa-mobile-screen-button"></i></div>
+                         <div class="logo-text">
+                            <strong id="print-nome-empresa">MÍDIA INFORMÁTICA</strong>
+                         </div>
+                    </div>
+                </div>
+                <div class="print-title" id="print-subtitulo">
+                    Manutenção de Computadores e Notebooks<br>Celular e Tablet
+                </div>
+            </div>
+
+
+            <div class="print-info-row" style="margin-top: 10px; display: flex; justify-content: space-between; padding: 0 10px;">
+                <span><i class="fa-regular fa-square" style="font-size:16px;"></i> PEDIDO:</span>
+                <span><i class="fa-regular fa-square" style="font-size:16px;"></i> ORÇAMENTO:</span>
+                <span>___/___/_____</span>
+                <span style="font-weight: bold; font-size: 14px;">Nº .: <span id="p1-os"></span></span>
+            </div>
+
+            <div class="print-block spacer-small border-box" style="padding: 5px; border: 1px solid #000; border-radius: 6px;">
+                <div class="linha" style="margin-bottom: 5px;">Nome: <strong id="p1-cliente"></strong> <span style="float: right;">Telefone: <strong id="p1-tel1"></strong></span></div>
+                <div class="linha" style="margin-bottom: 5px; border-bottom: 1px dashed #ccc; padding-bottom: 2px;">Endereço: </div>
+                <div class="linha" style="margin-bottom: 5px; border-bottom: 1px dashed #ccc; padding-bottom: 2px;">Cidade: <span style="float: right;">CPF/ CNPJ: <strong id="p1-cpf"></strong></span></div>
+                <div class="linha" style="border-bottom: 1px dashed #ccc; padding-bottom: 2px;">E-mail: </div>
+            </div>
+
+            <div style="display: flex; gap: 5px; margin-top: 10px;">
+                <div class="print-block border-box" style="flex: 1.2; padding: 5px; border: 1px solid #000; border-radius: 6px;">
+                    <div class="linha">Tem NFe: &nbsp;<i class="fa-regular fa-square"></i> Sim &nbsp; <i class="fa-regular fa-square"></i> Não</div>
+                    <div class="linha" style="margin-top: 5px;">Garantia: &nbsp;&nbsp;<i class="fa-regular fa-square"></i> Sim &nbsp; <i class="fa-regular fa-square"></i> Não</div>
+                </div>
+                <div class="print-block border-box" style="flex: 2; padding: 5px; border: 1px solid #000; border-radius: 6px;">
+                    <div class="linha" style="border-bottom: 1px dashed #ccc; padding-bottom: 2px;">Modelo: <strong id="p1-modelo"></strong></div>
+                    <div class="linha" style="margin-top: 5px; border-bottom: 1px dashed #ccc; padding-bottom: 2px;">IMEI: <span style="display:inline-block; width:40%;"></span> IMEI:</div>
+                </div>
+            </div>
+
+            <div class="checkbox-grid spacer-small" style="display: flex; justify-content: space-between; padding: 10px 10px 0 10px;">
+                <div><i class="fa-regular fa-square"></i> Arranhado</div>
+                <div><i class="fa-regular fa-square"></i> Desligado</div>
+                <div><i class="fa-regular fa-square"></i> Sem Chip</div>
+                <div><i class="fa-regular fa-square"></i> Outros: <span style="display:inline-block; border-bottom: 1px solid #000; width: 120px;"></span></div>
+            </div>
+            <div class="checkbox-grid" style="display: flex; justify-content: space-between; padding: 0 10px 10px 10px; border-bottom: 1px solid #000; margin-bottom: 10px;">
+                <div><i class="fa-regular fa-square"></i> Trincado</div>
+                <div><i class="fa-regular fa-square"></i> Sem bateria</div>
+                <div><i class="fa-regular fa-square"></i> Sem Cartão</div>
+                <div><span style="display:inline-block; border-bottom: 1px solid #000; width: 180px;"></span></div>
+            </div>
+
+            <div style="display: flex; gap: 5px;">
+                <div class="print-block border-box" style="flex: 3; min-height: 100px; padding: 10px; border: 1px solid #000; border-radius: 6px;">
+                    <div style="font-weight: bold; margin-bottom: 5px; font-size: 13px;">Defeito relatado pelo cliente:</div>
+                    <div id="p1-defeito" style="font-size: 12px; line-height: 1.4;"></div>
+                </div>
+                <div class="print-block border-box" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px; border: 1px solid #000; border-radius: 6px;">
+                    <div style="font-weight: bold; text-align: left; width: 100%; font-size: 13px; padding-left: 5px;">Senha: <span id="p1-senha" style="font-weight:normal; font-size:11px;"></span></div>
+                    <div class="dot-pattern" style="margin-top: 10px; line-height: 1.5; text-align: center; letter-spacing: 8px; font-size: 18px; color: #333;">
+                        <span>●</span><span>●</span><span>●</span><br>
+                        <span>●</span><span>●</span><span>●</span><br>
+                        <span>●</span><span>●</span><span>●</span>
+                    </div>
+                </div>
+            </div>
+
+            <table class="print-item-table spacer-small" style="width: 100%; border-collapse: collapse; text-align: left; margin-top: 10px; border: 1px solid #000; border-radius: 6px;">
+                <thead>
+                    <tr>
+                        <th style="width: 10%; border: 1px solid #000; padding: 8px;">QNT.</th>
+                        <th style="width: 55%; border: 1px solid #000; padding: 8px;">DESCRIÇÃO DO PRODUTO/ SERVIÇO</th>
+                        <th style="width: 20%; border: 1px solid #000; padding: 8px;">VALOR UNITÁRIO</th>
+                        <th style="width: 15%; border: 1px solid #000; padding: 8px;">TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="border: 1px solid #000; height: 25px;"></td><td id="p1-servico-desc" style="border: 1px solid #000; padding-left: 5px; font-weight: bold;"></td><td style="border: 1px solid #000;"></td><td id="p1-valor" style="border: 1px solid #000; font-weight: bold; text-align: right; padding-right: 5px;"></td></tr>
+                    <tr><td style="border: 1px solid #000; height: 25px;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td></tr>
+                    <tr><td style="border: 1px solid #000; height: 25px;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td></tr>
+                    <tr><td style="border: 1px solid #000; height: 25px;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td></tr>
+                </tbody>
+            </table>
+
+            <div class="print-block spacer-small" style="display: flex; justify-content: space-between; padding: 15px 10px; font-size: 14px; border: 1px solid #000; border-radius: 6px; margin-top: 10px;">
+                <div>ENTRADA: <span style="display:inline-block; border-bottom: 1px solid #000; width: 100px;"></span></div>
+                <div>RESTANTE: <span style="display:inline-block; border-bottom: 1px solid #000; width: 100px;"></span></div>
+                <div>TOTAL: <strong id="p1-total"></strong><span style="display:inline-block; border-bottom: 1px solid #000; width: 100px;"></span></div>
+            </div>
+
+            <div class="print-termos-box spacer-small" style="border: 1px dashed #000; padding: 15px 10px; border-radius: 8px; margin-top: 10px;">
+                <div style="text-align: center; font-weight: bold; font-size: 10px; margin-bottom: 5px;">TERMOS DE SERVIÇO</div>
+                <div id="p1-condicoes" style="text-align: center; font-size: 10px; font-weight: bold; line-height: 1.2;"></div>
+                
+                <div style="margin-top: 35px; font-size: 14px; display: flex; align-items: center;">
+                    ASSINATURA DO CLIENTE: <span style="flex: 1; border-bottom: 1px solid #000; margin-left: 10px;"></span>
+                </div>
+            </div>
+
+            <hr class="cut-line" style="border-top: 1px dashed #000; margin: 25px 0;">
+        </div>
+
+        <!-- 2ª VIA INTERNA -->
+        <div class="via">
+            <div class="print-header-box border-box spacer-small">
+                <div class="logo-flex" style="justify-content: center; padding: 10px;">
+                    <i class="fa-solid fa-desktop" style="font-size: 38px; color: #ff6600; margin-right: 5px;"></i>
+                    <i class="fa-solid fa-mobile-screen" style="font-size: 26px; color: #ff6600; position: absolute; margin-left: 10px; margin-top: 15px; background: #fff;"></i>
+                    <div class="logo-text" style="margin-left: 20px;">
+                        <strong id="print-nome-empresa-2" style="font-size: 32px; font-weight: 900; letter-spacing: 1px;">MÍDIA</strong><br>
+                        <span id="print-subtitulo-2" style="font-size: 16px; font-weight: 800;">INFORMÁTICA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="print-info-row" style="margin-top: 10px; display: flex; justify-content: space-between; padding: 0 10px;">
+                <span><i class="fa-regular fa-square" style="font-size:16px;"></i> PEDIDO:</span>
+                <span><i class="fa-regular fa-square" style="font-size:16px;"></i> ORÇAMENTO:</span>
+                <span>___/___/_____</span>
+                <span style="font-weight: bold; font-size: 14px;">Nº .: <span id="p2-os"></span></span>
+            </div>
+
+            <div class="print-block spacer-small border-box" style="padding: 5px; border: 1px solid #000; border-radius: 6px;">
+                <div class="linha" style="margin-bottom: 5px;">Nome: <strong id="p2-cliente"></strong> <span style="float: right;">Telefone: <strong id="p2-tel1"></strong></span></div>
+                <div class="linha" style="margin-bottom: 5px; border-bottom: 1px dashed #ccc; padding-bottom: 2px;">Endereço: </div>
+                <div class="linha" style="margin-bottom: 5px; border-bottom: 1px dashed #ccc; padding-bottom: 2px;">Cidade: <span style="float: right;">CPF/ CNPJ: <strong id="p2-cpf"></strong></span></div>
+                <div class="linha" style="border-bottom: 1px dashed #ccc; padding-bottom: 2px;">E-mail: </div>
+            </div>
+
+            <!-- Aparelho Info -->
+            <div style="display: flex; gap: 5px; margin-top: 10px;">
+                <div class="print-block border-box" style="flex: 1.2; padding: 5px; border: 1px solid #000; border-radius: 6px;">
+                    <div class="linha">Tem NFe: &nbsp;<i class="fa-regular fa-square"></i> Sim &nbsp; <i class="fa-regular fa-square"></i> Não</div>
+                    <div class="linha" style="margin-top: 5px;">Garantia: &nbsp;&nbsp;<i class="fa-regular fa-square"></i> Sim &nbsp; <i class="fa-regular fa-square"></i> Não</div>
+                </div>
+                <div class="print-block border-box" style="flex: 2; padding: 5px; border: 1px solid #000; border-radius: 6px;">
+                    <div class="linha" style="border-bottom: 1px dashed #ccc; padding-bottom: 2px;">Modelo: <strong id="p2-modelo"></strong></div>
+                    <div class="linha" style="margin-top: 5px; border-bottom: 1px dashed #ccc; padding-bottom: 2px;">IMEI: <span style="display:inline-block; width:40%;"></span> IMEI:</div>
+                </div>
+            </div>
+
+            <!-- Checkboxes Grid -->
+            <div class="checkbox-grid spacer-small" style="display: flex; justify-content: space-between; padding: 10px 10px 0 10px;">
+                <div><i class="fa-regular fa-square"></i> Arranhado</div>
+                <div><i class="fa-regular fa-square"></i> Desligado</div>
+                <div><i class="fa-regular fa-square"></i> Sem Chip</div>
+                <div><i class="fa-regular fa-square"></i> Outros: <span style="display:inline-block; border-bottom: 1px solid #000; width: 120px;"></span></div>
+            </div>
+            <div class="checkbox-grid" style="display: flex; justify-content: space-between; padding: 0 10px 10px 10px; border-bottom: 1px solid #000; margin-bottom: 10px;">
+                <div><i class="fa-regular fa-square"></i> Trincado</div>
+                <div><i class="fa-regular fa-square"></i> Sem bateria</div>
+                <div><i class="fa-regular fa-square"></i> Sem Cartão</div>
+                <div><span style="display:inline-block; border-bottom: 1px solid #000; width: 180px;"></span></div>
+            </div>
+
+            <!-- Defeito and Senha -->
+            <div style="display: flex; gap: 5px;">
+                <div class="print-block border-box" style="flex: 3; min-height: 100px; padding: 10px; border: 1px solid #000; border-radius: 6px;">
+                    <div style="font-weight: bold; margin-bottom: 5px; font-size: 13px;">Defeito relatado pelo cliente:</div>
+                    <div id="p2-defeito" style="font-size: 12px; line-height: 1.4;"></div>
+                    <div style="font-weight: bold; margin-bottom: 5px; font-size: 13px; margin-top: 10px;">Laudo Interno:</div>
+                    <div id="p2-laudo" style="font-size: 12px; line-height: 1.4; color: #000; font-weight: bold;"></div>
+                </div>
+                <div class="print-block border-box" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 5px; border: 1px solid #000; border-radius: 6px;">
+                    <div style="font-weight: bold; text-align: left; width: 100%; font-size: 13px; padding-left: 5px;">Senha: <span id="p2-senha" style="font-weight:normal; font-size:11px;"></span></div>
+                    <div class="dot-pattern" style="margin-top: 10px; line-height: 1.5; text-align: center; letter-spacing: 12px; font-size: 16px; color: #333;">
+                        <span>●</span><span>●</span><span>●</span><br>
+                        <span>●</span><span>●</span><span>●</span><br>
+                        <span>●</span><span>●</span><span>●</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabela Produtos -->
+            <table class="print-item-table spacer-small" style="width: 100%; border-collapse: collapse; text-align: left; margin-top: 10px; border: 1px solid #000; border-radius: 6px;">
+                <thead>
+                    <tr>
+                        <th style="width: 10%; border: 1px solid #000; padding: 8px;">QNT.</th>
+                        <th style="width: 55%; border: 1px solid #000; padding: 8px;">DESCRIÇÃO DO PRODUTO/ SERVIÇO</th>
+                        <th style="width: 20%; border: 1px solid #000; padding: 8px;">VALOR UNITÁRIO</th>
+                        <th style="width: 15%; border: 1px solid #000; padding: 8px;">TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="border: 1px solid #000; height: 25px;"></td><td id="p2-servico-desc" style="border: 1px solid #000; padding-left: 5px; font-weight: bold;"></td><td style="border: 1px solid #000;"></td><td id="p2-valor" style="border: 1px solid #000; font-weight: bold; text-align: center;"></td></tr>
+                    <tr><td style="border: 1px solid #000; height: 25px;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td></tr>
+                    <tr><td style="border: 1px solid #000; height: 25px;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td></tr>
+                    <tr><td style="border: 1px solid #000; height: 25px;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td><td style="border: 1px solid #000;"></td></tr>
+                </tbody>
+            </table>
+
+            <!-- Entrada Restante Total -->
+            <div class="print-block spacer-small" style="display: flex; justify-content: space-between; padding: 15px 10px; font-size: 14px; border: 1px solid #000; border-radius: 6px; margin-top: 10px;">
+                <div>ENTRADA: <span style="display:inline-block; border-bottom: 1px solid #000; width: 100px;"></span></div>
+                <div>RESTANTE: <span style="display:inline-block; border-bottom: 1px solid #000; width: 100px;"></span></div>
+                <div>TOTAL: <strong id="p2-total"></strong><span style="display:inline-block; border-bottom: 1px solid #000; width: 100px;"></span></div>
+            </div>
+
+            <!-- Termos e Assinatura -->
+            <div class="print-termos-box spacer-small" style="border: 1px dashed #000; padding: 15px 10px; border-radius: 8px; margin-top: 10px;">
+                <div style="text-align: center; font-weight: bold; font-size: 10px; margin-bottom: 5px;">VIA INTERNA DA ASSISTÊNCIA</div>
+                
+                <div style="margin-top: 35px; font-size: 14px; display: flex; align-items: center;">
+                    TÉCNICO: <span style="flex: 1; border-bottom: 1px solid #000; margin-left: 10px;"></span>
+                </div>
+                <!-- Box para foto -->
+                <div style="display: flex; justify-content: center; margin-top: 10px;">
+                   <img id="print-os-foto" src="" style="max-height: 50px; display: none; border: 1px solid #ccc;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+        import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCf2IyFrcMpTOIqxK72deV161Klzo0mlOA",
+            authDomain: "midia-informatica.firebaseapp.com",
+            projectId: "midia-informatica",
+            storageBucket: "midia-informatica.firebasestorage.app",
+            messagingSenderId: "1069190946075",
+            appId: "1:1069190946075:web:ee36528f2cebdec1fc07be"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const database = getDatabase(app);
+
+        // Export para o app.js
+        window.firebaseDb = database;
+        window.firebaseRef = ref;
+        window.firebaseSet = set;
+        window.firebaseGet = get;
+        window.firebaseOnValue = onValue;
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
