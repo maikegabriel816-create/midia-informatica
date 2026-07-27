@@ -1,0 +1,19 @@
+{
+  "name": "midia-informatica-site",
+  "version": "1.0.0",
+  "description": "Midia Informática website with Node.js Express secure admin panel",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "express-rate-limit": "^8.5.2",
+    "express-session": "^1.18.0",
+    "helmet": "^8.2.0"
+  }
+}
